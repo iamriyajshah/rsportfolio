@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me - Riya Shah Portfolio</title>
+  <link rel="icon" type="image/x-icon" href="images/rs-favicon.ico">
+  <style>
+    /* Local fonts */
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Regular.ttf');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Bold.ttf');
+      font-weight: bold;
+    }
+
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Black.ttf');
+      font-weight: 900;
+    }
+
+    @font-face {
+      font-family: 'Baskervville';
+      src: url('fonts/Baskervville-VariableFont_wght.ttf');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'Baskervville';
+      src: url('fonts/Baskervville-Italic-VariableFont_wght.ttf');
+      font-style: italic;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Baskervville', Georgia, serif;
+      color: #16174a;
+      background-color: #d2d8fc;
+      background-image: url('images/About\ me\ blue\ bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      line-height: 1.65;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus {
+      outline: 2px solid #101168;
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 50px;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px 15px 20px;
+    }
+
+    .nav-btn {
+      padding: 6px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba(34, 36, 168, 0.45);
+      background-color: rgba(240, 238, 255, 0.75);
+      color: #16226e;
+      font-size: 15px;
+    }
+
+    .nav-btn:hover {
+      background-color: #ffffff;
+      border-color: #2224a8;
+    }
+
+    .nav-btn.active {
+      background-color: #0c0765;
+      color: #f5f5ff;
+      font-weight: bold;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    .page-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: bold;
+      font-size: 100px;
+      color: #0e136b;
+      letter-spacing: 4px;
+    }
+
+    .big-letter {
+      font-size: 1.25em;
+      font-weight: 900;
+    }
+
+    .center-heading {
+      text-align: center;
+      margin: 20px 0 24px;
+    }
+
+    .pill-label {
+      display: inline-block;
+      padding: 6px 26px;
+      border-radius: 50px;
+      border: 1px solid rgba(52, 38, 181, 0.55);
+      background-color: rgba(236, 237, 255, 0.85);
+      color: #181d7c;
+      font-size: 16px;
+    }
+
+    hr.divider {
+      border: none;
+      height: 1px;
+      background-color: rgba(34, 34, 168, 0.3);
+      margin: 36px 0;
+    }
+
+    /* Biography box */
+    .bio-box {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background-color: rgba(242, 242, 255, 0.78);
+      border: 1px solid rgba(40, 38, 181, 0.28);
+      border-radius: 22px;
+      padding: 30px;
+    }
+
+    .bio-text {
+      flex: 1.2;
+    }
+
+    .bio-text h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 23px;
+      color: #0f126b;
+      margin-bottom: 12px;
+    }
+
+    .bio-text p {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .bio-photo {
+      flex: 0.85;
+    }
+
+    .bio-photo img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(38, 38, 181, 0.32);
+    }
+
+    /* Horizontal scroll gallery */
+    .scroll-note {
+      text-align: center;
+      font-style: italic;
+      font-size: 15px;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .work-gallery {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 8px 4px 18px;
+    }
+
+    .gallery-card {
+      flex: 0 0 265px;
+      scroll-snap-align: start;
+      background-color: rgba(242, 242, 255, 0.85);
+      border: 1px solid rgba(43, 38, 181, 0.25);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background-color: rgba(230, 235, 255, 0.7);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .gallery-card p {
+      text-align: center;
+      font-style: italic;
+      font-size: 15px;
+      color: #161f6e;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px 25px;
+      margin-top: 18px;
+    }
+
+    .contact-link {
+      padding: 6px 18px;
+      border-radius: 50px;
+      background-color: rgba(238, 240, 255, 0.85);
+      border: 1px solid rgba(38, 50, 181, 0.55);
+      color: #16226e;
+      font-size: 15px;
+    }
+
+    .contact-link:hover {
+      background-color: #ffffff;
+    }
+
+    /* Mobile responsive rules */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 40px;
+      }
+
+      .bio-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <nav class="navbar">
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="photoshop.html" class="nav-btn">Photoshop</a>
+      <a href="fine-arts.html" class="nav-btn">Fine Arts</a>
+      <a href="other-projects.html" class="nav-btn">Other Projects</a>
+      <a href="about.html" class="nav-btn active">About Me</a>
+    </nav>
+
+    <header class="page-header">
+      <h1 class="page-title"><span class="big-letter">ABOUT ME</h1>
+    </header>
+
+    <main>
+      <!-- Biography Section -->
+      <section>
+        <div class="center-heading">
+          <h2 class="pill-label">Little about me</h2>
+        </div>
+
+        <div class="bio-box">
+          <div class="bio-text">
+            <h3>Riya Shah — Artist &amp; Designer</h3>
+            <p>I am a designer and artist who uses various activities and mediums to make art. My practice bridges digital graphic composition and hands-on studio experimentation, allowing me to explore colour, form, and storytelling from multiple angles.</p>
+            <p>From crafting visual brand banners in Photoshop to working with paint on canvas and suspended textiles, glazed ceramics, soft sculpture, printmaking, and collaborative installations, I enjoy discovering how each medium brings an idea to life.</p>
+          </div>
+
+          <div class="bio-photo">
+            <img src="images/WhatsApp Image 2026-10-07 at 16.05.53.jpeg" alt="Riya Shah working on block prints in the studio">
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- Process and Work Gallery -->
+      <section>
+        <div class="center-heading">
+          <h2 class="pill-label">Studio Process &amp; Selected Works</h2>
+        </div>
+        <p class="scroll-note">Scroll horizontally to browse studio process and works across mediums.</p>
+
+        <div class="work-gallery">
+          <div class="gallery-card">
+            <img src="images/WhatsApp Image 2026-10-07 at 16.05.53.jpeg" alt="Studio block printing process">
+            <p>Printmaking in the Studio</p>
+          </div>
+
+          <div class="gallery-card">
+            <img src="images/IMG_5655.jpg" alt="Glazed ceramic floral sculpture">
+            <p>Ceramic Floral Bust</p>
+          </div>
+
+          <div class="gallery-card">
+            <img src="images/IMG_5819.jpg" alt="Hand-drawn mosaic tile portrait">
+            <p>Icon Grid Drawing</p>
+          </div>
+
+          <div class="gallery-card">
+            <img src="images/IMG_5816.jpg" alt="Geometric watercolor tessellation">
+            <p>Geometric Colour Study</p>
+          </div>
+
+          <div class="gallery-card">
+            <img src="images/IMG_8281.JPG.jpeg" alt="White plush soft sculpture">
+            <p>Soft Sculpture Form</p>
+          </div>
+
+          <div class="gallery-card">
+            <img src="images/IMG_7476.JPG.jpeg" alt="Goddess fabric painting in studio">
+            <p>Suspended Textile Painting</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <hr class="divider">
+      <span class="pill-label">Contact me</span>
+
+      <div class="contact-list">
+        <a href="mailto:iamriyajshah@gmail.com" class="contact-link">Email: iamriyajshah@gmail.com</a>
+        <a href="https://www.linkedin.com/in/riya-shah-6891892b7?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" class="contact-link">LinkedIn</a>
+        <a href="https://wa.me/919820514321" target="_blank" class="contact-link">WhatsApp: +91 9820514321</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

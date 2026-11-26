@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riya Shah - Portfolio</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/rs-favicon.ico">
+  <style>
+    /* Local fonts */
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Regular.ttf');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Bold.ttf');
+      font-weight: bold;
+    }
+
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Black.ttf');
+      font-weight: 900;
+    }
+
+    @font-face {
+      font-family: 'Baskervville';
+      src: url('fonts/Baskervville-VariableFont_wght.ttf');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'Baskervville';
+      src: url('fonts/Baskervville-Italic-VariableFont_wght.ttf');
+      font-style: italic;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Baskervville', Georgia, serif;
+      color: #f4f1ea;
+      background-color: #162447;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus {
+      outline: 2px solid #f7d794;
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px 15px 20px;
+    }
+
+    .nav-btn {
+      padding: 6px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba(244, 241, 234, 0.6);
+      background-color: rgba(15, 27, 56, 0.45);
+      color: #f4f1ea;
+      font-size: 15px;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(244, 241, 234, 0.2);
+      border-color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background-color: #f4f1ea;
+      color: #162447;
+      font-weight: bold;
+    }
+
+    /* Pill labels */
+    .pill-label {
+      display: inline-block;
+      padding: 6px 24px;
+      border-radius: 50px;
+      border: 1px solid rgba(244, 241, 234, 0.7);
+      background-color: rgba(16, 30, 62, 0.6);
+      color: #f4f1ea;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    hr.divider {
+      border: none;
+      height: 1px;
+      background-color: rgba(244, 241, 234, 0.35);
+      margin: 35px 0;
+    }
+
+    /* Top hero section with phoenix background */
+    .hero-section {
+      background-color: #20335e;
+      background-image: url('images/Portfolio\ home\ bg.jpg.jpeg');
+      background-size: auto 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      min-height: 750px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.25);
+    }
+
+    .hero-text {
+      text-align: center;
+      padding: 40px 0 32px;
+    }
+
+    .main-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: bold;
+      font-size: 68px;
+      letter-spacing: 6px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .big-letter {
+      font-size: 1.25em;
+      font-weight: 900;
+    }
+
+    .subtitle-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle-role {
+      font-style: italic;
+      font-size: 20px;
+      color: #e2dfd7;
+    }
+
+    /* Intro box */
+    .intro-area {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .intro-box {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(244, 241, 234, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: left;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .intro-text {
+      flex: 1.2;
+    }
+
+    .intro-text p {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .intro-text .small-italic {
+      font-style: italic;
+      font-size: 16px;
+      color: #dcd8ce;
+      margin-bottom: 0;
+    }
+
+    .intro-image {
+      flex: 0.9;
+    }
+
+    .intro-image img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 241, 234, 0.4);
+    }
+
+    /* Bottom featured section with navy tiles */
+    .featured-section {
+      background-color: #0e1a35;
+      background-image: linear-gradient(rgba(10, 20, 42, 0.55), rgba(10, 20, 42, 0.65)),
+                        url('images/-11.jpg.jpeg');
+      background-size: 400px auto;
+      background-repeat: repeat;
+      padding: 55px 0 45px;
+    }
+
+    .center-heading {
+      text-align: center;
+    }
+
+    .banner-box {
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 241, 234, 0.35);
+      background-color: rgba(15, 27, 56, 0.7);
+      margin-bottom: 26px;
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 26px;
+    }
+
+    .work-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: rgba(15, 27, 56, 0.8);
+      border: 1px solid rgba(244, 241, 234, 0.32);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .work-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .caption {
+      text-align: center;
+      font-style: italic;
+      font-size: 16px;
+      margin-top: auto;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px 25px;
+      margin-top: 8px;
+    }
+
+    .contact-link {
+      padding: 6px 18px;
+      border-radius: 50px;
+      background-color: rgba(15, 27, 56, 0.8);
+      border: 1px solid rgba(244, 241, 234, 0.55);
+      font-size: 15px;
+    }
+
+    .contact-link:hover {
+      background-color: rgba(244, 241, 234, 0.2);
+    }
+
+    /* Mobile responsive rules */
+    @media (max-width: 768px) {
+      .hero-section {
+        background-size: contain;
+        background-position: center top;
+        min-height: auto;
+      }
+
+      .main-title {
+        font-size: 42px;
+      }
+
+      .subtitle-name {
+        font-size: 24px;
+      }
+
+      .intro-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .two-columns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Section -->
+  <div class="hero-section">
+    <div class="container">
+
+      <nav class="navbar">
+        <a href="index.html" class="nav-btn active">Home</a>
+        <a href="photoshop.html" class="nav-btn">Photoshop</a>
+        <a href="fine-arts.html" class="nav-btn">Fine Arts</a>
+        <a href="other-projects.html" class="nav-btn">Other Projects</a>
+        <a href="about.html" class="nav-btn">About Me</a>
+      </nav>
+
+      <header class="hero-text">
+        <h1 class="main-title"><span class="big-letter">PORTFOLIO</span></h1>
+        <p class="subtitle-name">Riya Shah</p>
+        <p class="subtitle-role">Artist &amp; Designer</p>
+      </header>
+
+      <section class="intro-area">
+        <span class="pill-label">Hi! My name is Riya</span>
+
+        <div class="intro-box">
+          <div class="intro-text">
+            <p>I am a designer and artist who uses various activities and mediums to make art.</p>
+            <p class="small-italic">Explore my digital compositions, fine art paintings, sculptural pieces, and collaborative exhibitions across this portfolio.</p>
+          </div>
+          <div class="intro-image">
+            <img src="images/WhatsApp Image 2026-10-07 at 16.05.53.jpeg" alt="Riya Shah working in the art studio">
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Featured Artworks & Footer -->
+  <div class="featured-section">
+    <div class="container">
+
+      <main>
+        <div class="center-heading">
+          <h2 class="pill-label">Featured Artworks</h2>
+        </div>
+
+        <a href="photoshop.html" class="banner-box">
+          <img src="images/creative banner ad copy.JPG.jpeg" alt="Givenchy Parfum banner">
+        </a>
+
+        <div class="two-columns">
+          <a href="fine-arts.html" class="work-card">
+            <img src="images/IMG_5655.jpg" alt="Ceramic floral sculpture holding a paintbrush">
+            <span class="caption">Fine Arts — Ceramic &amp; Mixed Media</span>
+          </a>
+
+          <a href="other-projects.html" class="work-card">
+            <img src="images/rayban-collaboration.jpg" alt="Riya Shah at the Ray-Ban Student Artist Showcase">
+            <span class="caption">Other Projects — Ray-Ban &amp; Exhibition Collaborations</span>
+          </a>
+        </div>
+      </main>
+
+      <footer>
+        <hr class="divider">
+        <span class="pill-label">Contact me</span>
+
+        <div class="contact-list">
+          <a href="mailto:iamriyajshah@gmail.com" class="contact-link">Email: iamriyajshah@gmail.com</a>
+          <a href="https://www.linkedin.com/in/riya-shah-6891892b7?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" class="contact-link">LinkedIn</a>
+          <a href="https://wa.me/919820514321" target="_blank" class="contact-link">WhatsApp: +91 9820514321</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+</body>
+</html>

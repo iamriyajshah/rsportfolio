@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Other Projects - Riya Shah Portfolio</title>
+  <link rel="icon" type="image/x-icon" href="images/rs-favicon.ico">
+  <style>
+    /* Local fonts */
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Regular.ttf');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Bold.ttf');
+      font-weight: bold;
+    }
+
+    @font-face {
+      font-family: 'Cinzel Decorative';
+      src: url('fonts/CinzelDecorative-Black.ttf');
+      font-weight: 900;
+    }
+
+    @font-face {
+      font-family: 'Baskervville';
+      src: url('fonts/Baskervville-VariableFont_wght.ttf');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'Baskervville';
+      src: url('fonts/Baskervville-Italic-VariableFont_wght.ttf');
+      font-style: italic;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Baskervville', Georgia, serif;
+      color: #f7f4ee;
+      background-color: #2c3e55;
+      background-image: linear-gradient(rgba(22, 32, 48, 0.4), rgba(22, 32, 48, 0.5)),
+                        url('images/IMG_9400.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus {
+      outline: 2px solid #ffe299;
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 50px;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px 15px 20px;
+    }
+
+    .nav-btn {
+      padding: 6px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba(247, 244, 238, 0.6);
+      background-color: rgba(26, 38, 56, 0.55);
+      color: #f7f4ee;
+      font-size: 15px;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(247, 244, 238, 0.25);
+      border-color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background-color: #f7f4ee;
+      color: #1e2d42;
+      font-weight: bold;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    .page-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: bold;
+      font-size: 58px;
+      color: #ffffff;
+      letter-spacing: 4px;
+    }
+
+    .big-letter {
+      font-size: 1.25em;
+      font-weight: 900;
+    }
+
+    .center-heading {
+      text-align: center;
+      margin: 22px 0;
+    }
+
+    .pill-label {
+      display: inline-block;
+      padding: 6px 26px;
+      border-radius: 50px;
+      border: 1px solid rgba(247, 244, 238, 0.7);
+      background-color: rgba(26, 38, 56, 0.65);
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    hr.divider {
+      border: none;
+      height: 1px;
+      background-color: rgba(247, 244, 238, 0.38);
+      margin: 38px 0;
+    }
+
+    /* Collaborations row */
+    .collab-row {
+      display: flex;
+      gap: 24px;
+    }
+
+    .collab-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: rgba(21, 33, 50, 0.75);
+      border: 1px solid rgba(247, 244, 238, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .collab-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .caption-pill {
+      text-align: center;
+      padding: 10px 16px;
+      background-color: rgba(247, 244, 238, 0.16);
+      border: 1px solid rgba(247, 244, 238, 0.45);
+      border-radius: 50px;
+      font-style: italic;
+      font-size: 15px;
+      color: #ffffff;
+      margin-top: auto;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px 25px;
+      margin-top: 18px;
+    }
+
+    .contact-link {
+      padding: 6px 18px;
+      border-radius: 50px;
+      background-color: rgba(21, 33, 50, 0.75);
+      border: 1px solid rgba(247, 244, 238, 0.6);
+      color: #f7f4ee;
+      font-size: 15px;
+    }
+
+    .contact-link:hover {
+      background-color: rgba(247, 244, 238, 0.22);
+    }
+
+    /* Mobile responsive rules */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 38px;
+      }
+
+      .collab-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <nav class="navbar">
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="photoshop.html" class="nav-btn">Photoshop</a>
+      <a href="fine-arts.html" class="nav-btn">Fine Arts</a>
+      <a href="other-projects.html" class="nav-btn active">Other Projects</a>
+      <a href="about.html" class="nav-btn">About Me</a>
+    </nav>
+
+    <header class="page-header">
+      <h1 class="page-title"><span class="big-letter">OTHER PROJECTS</h1>
+    </header>
+
+    <main>
+      <section>
+        <div class="center-heading">
+          <h2 class="pill-label">Collaborations</h2>
+        </div>
+
+        <div class="collab-row">
+          <div class="collab-card">
+            <img src="images/rayban-collaboration.jpg" alt="Riya Shah at the Ray-Ban Student Artist Showcase">
+            <p class="caption-pill">Ray-Ban Student Artist Showcase — Custom Mandala Eyewear</p>
+          </div>
+
+          <div class="collab-card">
+            <img src="images/rayban-case-competition.jpg" alt="Riya Shah holding her winning custom made Ray-Ban sunglass cases">
+            <p class="caption-pill">Winner — Ray-Ban Custom Sunglass Case Design Competition</p>
+          </div>
+
+          <div class="collab-card">
+            <img src="images/IMG_3473.JPG.jpeg" alt="Collaborative group exhibition and sculpture installation">
+            <p class="caption-pill">Collaborative Group Exhibition &amp; Interactive Sculpture Installation</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <hr class="divider">
+      <span class="pill-label">Contact me</span>
+
+      <div class="contact-list">
+        <a href="mailto:iamriyajshah@gmail.com" class="contact-link">Email: iamriyajshah@gmail.com</a>
+        <a href="https://www.linkedin.com/in/riya-shah-6891892b7?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" class="contact-link">LinkedIn</a>
+        <a href="https://wa.me/919820514321" target="_blank" class="contact-link">WhatsApp: +91 9820514321</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
